@@ -37,10 +37,10 @@ Each Creagen generation tool covers one operation, and the model is the `model_i
 | New image from text | `text2image` | `nano-banana-2`, `nano-banana-pro`, `nano-banana-2-lite`, `gpt-image-2`, … |
 | Edit or restage a product photo | `image2image` | `nano-banana-2/edit`, `nano-banana-pro/edit`, `nano-banana-2-lite/edit`, `gpt-image-2/edit`, … |
 | Remove the background | `background_remove` | `pixelcut/background-removal` |
-| Video from text | `text2video` | `bytedance/seedance-2.5/text-to-video`, `kling/v4/text-to-video`, `google/gemini-omni-flash/v1.1/text-to-video`, … |
-| Animate a still | `image2video` | `bytedance/seedance-2.5/image-to-video`, `kling/v4/image-to-video`, `google/gemini-omni-flash/v1.1/image-to-video`, … |
-| Video that keeps several references (product, person, frames) | `reference2video` | `bytedance/seedance-2.5/reference-to-video`, `kling/v4/reference-to-video`, `bytedance/seedance-2.0/reference-to-video`, `bytedance/seedance-2.0/fast/reference-to-video`, `google/gemini-omni-flash/v1.1/reference-to-video` |
-| Video between a first and last frame | `firstlast2video` | `google/gemini-omni-flash/v1.1/image-to-video` |
+| Video from text | `text2video` | `bytedance/seedance-2.5/text-to-video`, `kling/v4/text-to-video`, `google/gemini-omni-flash/v1.2/text-to-video`, … |
+| Animate a still | `image2video` | `bytedance/seedance-2.5/image-to-video`, `kling/v4/image-to-video`, `google/gemini-omni-flash/v1.2/image-to-video`, … |
+| Video that keeps several references (product, person, frames) | `reference2video` | `bytedance/seedance-2.5/reference-to-video`, `kling/v4/reference-to-video`, `bytedance/seedance-2.0/reference-to-video`, `bytedance/seedance-2.0/fast/reference-to-video`, `google/gemini-omni-flash/v1.2/reference-to-video` |
+| Video between a first and last frame | `firstlast2video` | `google/gemini-omni-flash/v1.2/image-to-video` |
 | Edit or extend an existing video | `video2video` with `operation` set to `edit` or `extend` | values listed by `creagen_get_generation_capabilities` |
 
 Tier guidance:
