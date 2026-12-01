@@ -4,6 +4,12 @@ All notable changes to this plugin are documented here. The format follows [Keep
 
 ## [Unreleased]
 
+## [0.1.9] - 2026-12-01
+
+### Changed
+
+- `creagen-generate`: the Gemini Omni Flash examples in the model table now name version 1.2 (`google/gemini-omni-flash/v1.2/text-to-video`, `google/gemini-omni-flash/v1.2/image-to-video`, `google/gemini-omni-flash/v1.2/reference-to-video`, and `google/gemini-omni-flash/v1.2/image-to-video` for first and last frame video). Version 1.1 is being retired. Inputs and limits still come from `creagen_get_generation_capabilities`.
+
 ## [0.1.8] - 2026-11-27
 
 ### Changed
