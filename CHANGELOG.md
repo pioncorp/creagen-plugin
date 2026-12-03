@@ -4,6 +4,12 @@ All notable changes to this plugin are documented here. The format follows [Keep
 
 ## [Unreleased]
 
+## [0.1.10] - 2026-12-03
+
+### Changed
+
+- `creagen-generate`: price questions asked before a model is chosen are answered with `creagen_estimate_generation` for one representative output per candidate, the same quote tool that gates a run. The skill no longer names a separate general price tool, which the connector is retiring.
+
 ## [0.1.9] - 2026-12-01
 
 ### Changed
