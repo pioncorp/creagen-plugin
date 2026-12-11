@@ -38,14 +38,20 @@ Claude 플러그인 디렉터리에서 "Creagen" 을 검색해 추가하고, 플
 /plugin install creagen@creagen
 ```
 
-이어서 `/mcp` 로 `creagen` 서버를 인증합니다.
+내 컴퓨터의 Claude Code · Codex 는 Creagen 에서 발급한 로컬 클라이언트 ID 로 로그인합니다. [creagen.vcat.ai/mcp](https://creagen.vcat.ai/mcp) 에 로그인해 **로컬 클라이언트** 칸에서 하나 발급합니다. 그 화면에 ID 가 채워진 연결 명령도 있습니다. 클라이언트는 내 계정에 묶이고 10개까지 둘 수 있으며, 폐기하면 그 클라이언트로 붙은 CLI 는 한 시간 안에 끊깁니다.
+
+```bash
+claude mcp add --transport http creagen https://agent.vcat.ai/api/mcp/creagenOfficialMCPServer/mcp --client-id <클라이언트 ID>
+```
+
+이어서 `/mcp` 로 방금 추가한 `creagen` 서버에 로그인합니다. 플러그인에 든 커넥터는 클라이언트 ID 가 없어 Claude Code 에서는 로그인하지 못합니다.
 
 ### Codex
 
-Codex 는 이 레포의 `.codex-plugin/plugin.json` 을 읽습니다. Creagen 이 ChatGPT·Codex 플러그인 디렉터리에 게시되면 그곳에서 "Creagen" 을 검색해 설치합니다. 그 전에는 Codex CLI 로 커넥터를 직접 연결합니다.
+Codex 는 이 레포의 `.codex-plugin/plugin.json` 을 읽습니다. Creagen 이 ChatGPT·Codex 플러그인 디렉터리에 게시되면 그곳에서 "Creagen" 을 검색해 설치합니다. 그 전에는 로컬 클라이언트 ID(위 참조)로 Codex CLI 에서 커넥터를 직접 연결합니다.
 
 ```bash
-codex mcp add creagen --url https://agent.vcat.ai/api/mcp/creagenOfficialMCPServer/mcp
+codex mcp add creagen --url https://agent.vcat.ai/api/mcp/creagenOfficialMCPServer/mcp --oauth-client-id <클라이언트 ID>
 codex mcp login creagen
 ```
 

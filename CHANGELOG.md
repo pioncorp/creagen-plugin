@@ -4,6 +4,12 @@ All notable changes to this plugin are documented here. The format follows [Keep
 
 ## [Unreleased]
 
+## [0.1.11] - 2026-12-11
+
+### Changed
+
+- README (all three languages): Claude Code and Codex on a local computer now connect with a local client ID issued at creagen.vcat.ai/mcp (`claude mcp add … --client-id` · `codex mcp add … --oauth-client-id`). Creagen is closing open dynamic registration for loopback callbacks, so a plain `codex mcp login` or the plugin's bundled connector can no longer sign in from a local CLI. Claude, claude.ai and ChatGPT connectors are unchanged.
+
 ## [0.1.10] - 2026-12-03
 
 ### Changed
