@@ -38,14 +38,20 @@ Search for "Creagen" in the Claude plugin directory, add it, then connect the Cr
 /plugin install creagen@creagen
 ```
 
-Then run `/mcp` to authenticate the `creagen` server.
+Claude Code and Codex on your computer sign in with a local client ID that you issue in Creagen. Sign in at [creagen.vcat.ai/mcp](https://creagen.vcat.ai/mcp) and issue one under **Local clients**. The page also shows the connect command with your ID filled in. Each client belongs to your account; you can keep up to 10, and revoking one disconnects the CLIs that use it within an hour.
+
+```bash
+claude mcp add --transport http creagen https://agent.vcat.ai/api/mcp/creagenOfficialMCPServer/mcp --client-id <client ID>
+```
+
+Then run `/mcp` and sign in to the `creagen` server you added. The connector bundled with the plugin has no client ID, so it cannot sign in from Claude Code.
 
 ### Codex
 
-Codex reads this repository's `.codex-plugin/plugin.json`. Once Creagen is published in the ChatGPT and Codex plugin directory, search for "Creagen" there and install it. Until then, connect the connector directly from the Codex CLI:
+Codex reads this repository's `.codex-plugin/plugin.json`. Once Creagen is published in the ChatGPT and Codex plugin directory, search for "Creagen" there and install it. Until then, connect the connector directly from the Codex CLI with a local client ID (see above):
 
 ```bash
-codex mcp add creagen --url https://agent.vcat.ai/api/mcp/creagenOfficialMCPServer/mcp
+codex mcp add creagen --url https://agent.vcat.ai/api/mcp/creagenOfficialMCPServer/mcp --oauth-client-id <client ID>
 codex mcp login creagen
 ```
 
