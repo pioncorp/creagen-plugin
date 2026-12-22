@@ -4,6 +4,12 @@ All notable changes to this plugin are documented here. The format follows [Keep
 
 ## [Unreleased]
 
+## [0.1.12] - 2026-12-22
+
+### Added
+
+- `creagen-generate`: the model table lists `image_enhance` for sharpening, restoring or enlarging an existing image. Its `model_id` values come from `creagen_get_generation_capabilities`.
+
 ## [0.1.11] - 2026-12-11
 
 ### Changed
