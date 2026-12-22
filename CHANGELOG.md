@@ -4,9 +4,23 @@ All notable changes to this plugin are documented here. The format follows [Keep
 
 ## [Unreleased]
 
+## [0.1.12] - 2026-12-22
+
 ### Added
 
 - `creagen-generate`: the model table lists `image_enhance` for sharpening, restoring or enlarging an existing image. Its `model_id` values come from `creagen_get_generation_capabilities`.
+
+## [0.1.11] - 2026-12-11
+
+### Changed
+
+- README (all three languages): Claude Code and Codex on a local computer now connect with a local client ID issued at creagen.vcat.ai/mcp (`claude mcp add … --client-id` · `codex mcp add … --oauth-client-id`). Creagen is closing open dynamic registration for loopback callbacks, so a plain `codex mcp login` or the plugin's bundled connector can no longer sign in from a local CLI. Claude, claude.ai and ChatGPT connectors are unchanged.
+
+## [0.1.10] - 2026-12-03
+
+### Changed
+
+- `creagen-generate`: price questions asked before a model is chosen are answered with `creagen_estimate_generation` for one representative output per candidate, the same quote tool that gates a run. The skill no longer names a separate general price tool, which the connector is retiring.
 
 ## [0.1.9] - 2026-12-01
 
