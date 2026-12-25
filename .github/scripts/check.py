@@ -1,10 +1,9 @@
 """Repository lint for the Creagen plugin. Python 3.9+, standard library only.
 
 This repository ships instruction text (skills), manifests and READMEs. Merging
-to `master` publishes it, so the same checks run in CI before every merge and
-can be reproduced locally with the same commands. This file lives under
-`.github/` so the folders an agent loads (skills, manifests) stay free of
-executable files.
+to `master` publishes it, so contributors run these checks locally before every
+pull request; nothing runs them remotely. This file lives under `.github/` so the
+folders an agent loads (skills, manifests) stay free of executable files.
 
 Usage, from anywhere inside a checkout:
 
@@ -13,7 +12,7 @@ Usage, from anywhere inside a checkout:
     python3 .github/scripts/check.py <subcommand>        # json manifests skills readme links leaks
                                                          # changelog tree workflows version [--print] validate
 
-Pull-request context (what CI passes; set the same variables to reproduce it):
+Pull-request context (set these before opening or editing a pull request):
 
     git fetch origin master
     EVENT=pull_request BASE_REF=origin/master \\
@@ -28,10 +27,10 @@ Pull-request context (what CI passes; set the same variables to reproduce it):
 
 Output contract. Every finding is one line, `path:line: RULE: message` for an
 error and `path:line: warn RULE: message` for a warning. Nothing that a rule
-matched is ever printed (CI logs are public), so messages only say how to fix
-the problem; open the file at the reported line. Exit status is 1 when there is
-at least one error, otherwise 0. The last line is `check.py: ALL OK` or
-`check.py: N error(s), M warning(s)`.
+matched is ever printed (output gets pasted into public pull requests), so
+messages only say how to fix the problem; open the file at the reported line.
+Exit status is 1 when there is at least one error, otherwise 0. The last line is
+`check.py: ALL OK` or `check.py: N error(s), M warning(s)`.
 
 Why each check exists:
 
@@ -918,7 +917,7 @@ def base_changes(rep: Report, base: str, path: str, rule: str):
         changed = {p for p in git("diff", "--name-only", "--no-renames", "-z", merge_base).split("\0") if p}
         changed |= {p for p in git("ls-files", "-z", "--others", "--exclude-standard").split("\0") if p}
     except GitError:
-        rep.error(path, 1, rule, "run git fetch origin <base> (CI uses fetch-depth 0)")
+        rep.error(path, 1, rule, "run git fetch origin <base> (a full clone, not a shallow one)")
         return None
     return merge_base, changed
 
@@ -1112,7 +1111,7 @@ def commit_messages(rep: Report, git_range: str):
     try:
         out = git("log", "--format=%H%x1f%B%x1e", two_dot)
     except GitError:
-        rep.error("git-log", 1, "LEAK_RANGE_UNAVAILABLE", "run git fetch origin <base> (CI uses fetch-depth 0)")
+        rep.error("git-log", 1, "LEAK_RANGE_UNAVAILABLE", "run git fetch origin <base> (a full clone, not a shallow one)")
         return []
     messages = []
     for record in out.split("\x1e"):
@@ -1192,7 +1191,7 @@ def check_changelog(rep: Report) -> None:
         if not (isinstance(base_version, str) and SEMVER_RE.match(base_version)):
             raise GitError("bad base version")
     except (GitError, ValueError, AttributeError):
-        rep.error(path, 1, "CHANGELOG_BASE_UNAVAILABLE", "run git fetch origin <base> (CI uses fetch-depth 0)")
+        rep.error(path, 1, "CHANGELOG_BASE_UNAVAILABLE", "run git fetch origin <base> (a full clone, not a shallow one)")
         return
     if not SEMVER_RE.match(manifest_version):
         return
@@ -1321,7 +1320,7 @@ def scan_workflow(rep: Report, path: str, raw: list[str]) -> None:
                 rep.error(path, number, "WORKFLOW_RUN_EXPRESSION",
                           "pass values to a script through env:, never with ${{ }} inside run or script")
             if WORKFLOW_SECRETS_RE.search(raw[index]):
-                rep.error(path, number, "WORKFLOW_SECRETS", "workflows must not read secrets; the CI needs none")
+                rep.error(path, number, "WORKFLOW_SECRETS", "workflows must not read secrets")
             continue
         # Normalise first so a look-alike spelling cannot slip past the rules below.
         ascii_only = not any(ord(char) > 126 for char in line)
@@ -1340,7 +1339,7 @@ def scan_workflow(rep: Report, path: str, raw: list[str]) -> None:
             rep.error(path, number, "WORKFLOW_TRIGGER",
                       "pull_request_target and workflow_run give an untrusted change the repository's trust; use pull_request")
         if WORKFLOW_SECRETS_RE.search(line):
-            rep.error(path, number, "WORKFLOW_SECRETS", "workflows must not read secrets; the CI needs none")
+            rep.error(path, number, "WORKFLOW_SECRETS", "workflows must not read secrets")
         if WORKFLOW_FLOW_RE.search(line):
             rep.error(path, number, "WORKFLOW_STYLE", "write workflows as plain block YAML; check.py cannot read flow mappings")
         match = WORKFLOW_KEY_RE.match(line)
