@@ -4,6 +4,10 @@ All notable changes to this plugin are documented here. The format follows [Keep
 
 ## [Unreleased]
 
+### Changed
+
+- Checks run locally before a pull request (`python3 .github/scripts/check.py --all`). The GitHub Actions workflow and its Dependabot updates are removed; README, SECURITY.md and CONTRIBUTING.md say so.
+
 ## [0.1.11] - 2026-12-11
 
 ### Changed
